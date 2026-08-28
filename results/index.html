@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>IB EE — porosity airfoil results</title>
+  <style>
+    body { font-family: Georgia, serif; margin: 2rem; background: #f6f6f4; color: #222; }
+    h1 { font-weight: normal; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
+    figure { margin: 0; background: #fff; padding: 0.6rem; border: 1px solid #ddd; }
+    img { width: 100%; height: auto; display: block; }
+    figcaption { font-size: 0.85rem; margin-top: 0.4rem; }
+  </style>
+</head>
+<body>
+  <h1>Surface porosity vs aerodynamic efficiency</h1>
+  <p>Figures generated from OpenFOAM force coefficients and (if present) field data.
+     Open any <code>runs/&lt;case&gt;/case.foam</code> in ParaView for interactive 2D slices.</p>
+  <div class="grid">
+    <figure><img src="figures/geometry_coating.png" alt="geometry_coating.png"/><figcaption>geometry_coating.png</figcaption></figure><figure><img src="figures/polars_cl_cd_ld.png" alt="polars_cl_cd_ld.png"/><figcaption>polars_cl_cd_ld.png</figcaption></figure><figure><img src="figures/drag_polar.png" alt="drag_polar.png"/><figcaption>drag_polar.png</figcaption></figure>
+  </div>
+</body>
+</html>

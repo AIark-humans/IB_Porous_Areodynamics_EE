@@ -1,0 +1,87 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        // PCG+DIC: GAMG::scale SIGFPEs on this 2D empty C-mesh.
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-06;
+        relTol          0.01;
+        minIter         1;
+        maxIter         300;
+    }
+
+    pFinal
+    {
+        $p;
+        relTol          0;
+    }
+
+    Phi
+    {
+        $p;
+    }
+
+    "(U|nuTilda|nut)"
+    {
+        solver          smoothSolver;
+        smoother        GaussSeidel;
+        nSweeps         2;
+        tolerance       1e-06;
+        relTol          0.1;
+        maxIter         20;
+    }
+
+    "(U|nuTilda)Final"
+    {
+        $U;
+        relTol          0;
+    }
+}
+
+// incompressibleFluid uses PIMPLE if present; otherwise SIMPLE.
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    nCorrectors     2;
+    consistent      yes;
+
+    residualControl
+    {
+        p               1e-3;
+        U               1e-3;
+        nuTilda         1e-3;
+    }
+}
+
+potentialFlow
+{
+    nNonOrthogonalCorrectors 5;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U               0.7;
+        nuTilda         0.5;
+    }
+}
+
+// ************************************************************************* //

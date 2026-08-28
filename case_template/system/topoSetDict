@@ -1,0 +1,42 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Fallback: porousCoating is normally a named blockMesh hex zone.
+
+actions
+(
+    {
+        name        porousCoatingCellSet;
+        type        cellSet;
+        action      new;
+        source      surfaceToCell;
+        file        "constant/geometry/naca0012.stl";
+        outsidePoints ((-0.3 0 0.005));
+        includeCut      false;
+        includeInside   false;
+        includeOutside  false;
+        nearDistance    0.003;
+        curvature       -100;
+    }
+    {
+        name        porousCoating;
+        type        cellZoneSet;
+        action      new;
+        source      setToCellZone;
+        set         porousCoatingCellSet;
+    }
+);
+
+// ************************************************************************* //
