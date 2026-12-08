@@ -10,7 +10,9 @@ I wanted to investigate how adding porosity to an airfoil changes its lift and d
 
 I built simulation case templates and scripts for varying the porous layer and angle of attack.
 
-![Illustrative geometry and coating diagram, not a converged simulation](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/results/figures/geometry_coating.png)
+<p align="center">
+  <img src="results/figures/geometry_coating.png" alt="Illustrative geometry and coating diagram, not a converged simulation" width="640">
+</p>
 
 ## Results
 
