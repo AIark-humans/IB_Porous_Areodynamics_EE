@@ -1,6 +1,6 @@
 # Porous Airfoil Aerodynamics
 
-**TL;DR:** This repository contains an early OpenFOAM solver snapshot from my IB Physics Extended Essay on airfoil porosity and aerodynamic efficiency.
+**Summary:** This repository contains an early OpenFOAM solver snapshot from my International Baccalaureate (IB) Physics Extended Essay on airfoil porosity and aerodynamic efficiency.
 
 ## Problem
 
@@ -14,6 +14,6 @@ I built simulation case templates and scripts for varying the porous layer and a
 
 ## Results
 
-This public snapshot is incomplete. Its diagnostic CSV contains one completed solid-airfoil case and incomplete porous cases. The public figures are illustrative, not converged results, and the runner requires a missing configuration module. The archive does not establish the conclusions of my final essay.
+This public snapshot is incomplete. Its diagnostic comma-separated values (CSV) file contains one completed solid-airfoil case and incomplete porous cases. The public figures are illustrative, not converged results, and the runner requires a missing configuration module. The archive does not establish the conclusions of my final essay.
 
 [Case templates](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/case_template/) · [Scripts](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/scripts/) · [Solver diagnostics](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/results/polars.csv)
