@@ -1,10 +1,6 @@
 # Porous Airfoil Aerodynamics
 
-**Summary:** This repository contains an early OpenFOAM solver snapshot from my International Baccalaureate (IB) Physics Extended Essay on airfoil porosity and aerodynamic efficiency.
-
-## Problem
-
-I wanted to investigate how adding porosity to an airfoil changes its lift and drag.
+How does adding porosity to an airfoil change its lift and drag? I used OpenFOAM to investigate this question for my International Baccalaureate (IB) Physics Extended Essay. This repository preserves an early version of the solver setup.
 
 ## What I did
 
@@ -14,8 +10,8 @@ I built simulation case templates and scripts for varying the porous layer and a
   <img src="results/figures/geometry_coating.png" alt="Illustrative geometry and coating diagram, not a converged simulation" width="640">
 </p>
 
-## Results
+## Archived solver diagnostics
 
-This public snapshot is incomplete. Its diagnostic comma-separated values (CSV) file contains one completed solid-airfoil case and incomplete porous cases. The public figures are illustrative, not converged results, and the runner requires a missing configuration module. The archive does not establish the conclusions of my final essay.
+The diagnostic table contains one completed solid-airfoil case. The porous cases are incomplete, and the figures illustrate the geometry and workflow. Running the sweep requires the missing `config` module. The final essay’s dataset is outside this archive.
 
-[Case templates](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/case_template/) · [Scripts](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/scripts/) · [Solver diagnostics](https://github.com/AIark-humans/IB_Porous_Areodynamics_EE/blob/main/results/polars.csv)
+[Case templates](case_template/) · [Scripts](scripts/) · [Solver diagnostics](results/polars.csv)
